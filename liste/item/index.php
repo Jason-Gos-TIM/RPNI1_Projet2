@@ -10,7 +10,14 @@ $intIdListe = $_GET["id"] ?? 1;
 $strRequete = $pdoConnexion->prepare("SELECT id_item, item, echeance, est_complete FROM t_item WHERE id_liste = :id");
 $strRequete->execute([ "id" => $intIdListe]);
 $arrItems = $strRequete->fetchAll();
-var_dump($arrItems);
+
+$strRequete = $pdoConnexion->prepare("SELECT nom_liste, hexadecimale 
+                                      FROM t_liste 
+                                      INNER JOIN t_couleur ON t_couleur.id_couleur = t_liste.id_couleur
+                                      WHERE id_liste = :id");
+$strRequete->execute([ "id" => $intIdListe]);
+$arrliste = $strRequete->fetch();
+var_dump($arrliste);
 
 ?>
 <!DOCTYPE html>
@@ -23,6 +30,7 @@ var_dump($arrItems);
 
 </head>
 <body>
+    <h2 style="background-color:#<?= $arrliste["hexadecimale"] ?>; color: contrast-color(#<?= $arrliste["hexadecimale"] ?>)" class="titre__liste"><?php echo $arrliste["nom_liste"] ?></h2>
     <?php include($niveau . "inc/fragments/navigation.php") ?>
         <?php foreach ($arrItems as $arrItem) { ?>
             <table id="<?php echo 'list' .  $intNbItems ?>">

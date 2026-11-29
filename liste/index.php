@@ -32,7 +32,7 @@ $arrItemsUrgent = $strRequete->fetchAll();
 var_dump($arrItemsUrgent);
 
 $arrCouleurs = array_column($arrCouleurs, 'hexadecimale', "id_couleur");
-$arrItems = array_column($arrItems, 'COUNT(item)', "nom_liste");
+$arrItems = array_column($arrItems, 'COUNT(item)', "id_liste");
 var_dump($arrItems);
 ?>
 <!DOCTYPE html>
