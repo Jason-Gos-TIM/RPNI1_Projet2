@@ -4,6 +4,7 @@ $niveau = "../";
 $intNbListes = 0;
 
 include("$niveau" . "inc/config.inc.php");
+include("$niveau" . "inc/utils/checkContrast.php");
 
 $intIdCompte = $_GET["id"] ?? 1;
 
@@ -20,7 +21,7 @@ $strRequete = $pdoConnexion->prepare("SELECT id_liste, COUNT(item) FROM t_item G
 $strRequete->execute();
 $arrItems = $strRequete->fetchAll();
 
-$strRequete = $pdoConnexion->prepare("SELECT item, echeance, t_liste.id_couleur, hexadecimale, est_complete 
+$strRequete = $pdoConnexion->prepare("SELECT item, echeance, t_liste.id_couleur, hexadecimale, est_complete, rgb 
                                       FROM t_item   
                                       INNER JOIN t_liste ON t_liste.id_liste = t_item.id_liste
                                       INNER JOIN t_couleur ON t_couleur.id_couleur = t_liste.id_couleur
@@ -48,7 +49,7 @@ var_dump($arrItems);
     <?php include($niveau . "inc/fragments/navigation.php") ?>
     <h2>Urgent !</h2>
         <?php foreach($arrItemsUrgent as $arrItemUrgent) { ?>
-        <li style="background-color:#<?php  echo $arrItemUrgent['hexadecimale'] ?>"><?php echo $arrItemUrgent['item'] . " " . $arrItemUrgent['echeance'] . " " . $arrItemUrgent['hexadecimale'] ?></li>
+        <li style="background-color:#<?php  echo $arrItemUrgent['hexadecimale'] ?>; color: <?php echo checkContraste($arrItemUrgent['rgb']) ?>;"><?php echo $arrItemUrgent['item'] . " " . $arrItemUrgent['echeance'] . " " . $arrItemUrgent['hexadecimale'] ?></li>
         <?php } ?>
     <h2>Listes :</h2>
     <?php foreach($arrListes as $arrListe) { ?>
