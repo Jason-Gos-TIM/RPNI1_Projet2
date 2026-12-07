@@ -56,6 +56,10 @@ $strRequete->closeCursor();
                 echo " ";
                 } ?>
                 <tr>
+                    <td>Completer:</td>
+                    <td><?php if($arrItem["est_complete"] == 1){echo "oui"; } else {echo "non";} ?></td>
+                </tr>
+                <tr>
                     <td>
                         <button id="bouton__complete" type="submit" name="btn__operation" value="complet" formaction="" formmethod="GET">
                             Compléter
@@ -76,7 +80,7 @@ $strRequete->closeCursor();
         </form>
         <?php $intNbItems++;
     } ?> 
-    <a href="option_Item.php?id=<?php echo $intIdListe; ?>">Ajouter un item</a>
+    <a href="option_Item.php?id_liste=<?php echo $intIdListe; ?>&btn__operation=ajout_item">Ajouter un item</a>
     <a href="../index.php">Retour vers liste</a>
 </body>
 </html>

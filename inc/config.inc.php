@@ -17,9 +17,9 @@ if ($blnLocal) {
     error_reporting(E_ALL);
 } else {
     $strHost = 'timunix3.csfoy.ca';
-    $strBD='26_biotim';
-    $strUser = '26_biotim';
-    $strPassword= 'timbio26';
+    $strBD='26_rpni1_P2_jason';
+    $strUser = '26_pwem_jason';
+    $strPassword= '2564412*T1m';
     error_reporting(E_ALL & ~E_NOTICE);
 }
 
