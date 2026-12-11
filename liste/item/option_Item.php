@@ -165,7 +165,9 @@ if (($strCodeOperation == "modifier" || $strCodeOperation == "ajouter") && $strC
                 <?php echo $arrListe["nom_liste"]; ?> 
             </p>
         </div>
-        <a class="lien__retour" href="../item/index.php?id_liste=<?php echo $intIdListe ?>">← Retour à la liste</a>
+        <div class="conteneur__lien-retour">
+            <a class="lien__retour" href="../index.php">← Retour vers listes</a>
+        </div>
         <div class="conteneur__titre-item">
             <?php if ($strCodeOperation != "creation" && $strCodeOperation != "ajouter" && $strCodeOperation != "afficher") { ?>
                 <h1>Editer l'item "<?php echo htmlspecialchars($arrInfoItem["item"]) ?>"</h1>
