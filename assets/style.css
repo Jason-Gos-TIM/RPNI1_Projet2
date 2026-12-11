@@ -1,1 +1,164 @@
 @import url("css/accessibilite.css");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.titre__page{
+    font-size: 2rem;
+    font-weight: 700;
+    background-color: white;
+    border-radius: 1rem;
+    padding: .5rem;
+    border: .3rem solid black;
+    box-shadow: 0 0 .5rem .1rem black;
+}
+
+.conteneur__titre{
+    width: 100%;
+    padding: 2rem;
+}
+.conteneur__titre-item{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    padding-left: 10px;
+    margin: 2rem 0;
+}
+
+/* @media (width >= 800px) {
+    .conteneur__titre-item{
+    width: 100%;
+    padding-left: 25%;
+    }
+} */
+
+.conteneur__items{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 1rem;
+    align-items: center;
+}
+
+.tableau__formulaire{
+    max-width: 1000px;
+    width: 100%;
+    border: 1px solid black;
+}
+
+.items__caracteristique{
+    border-collapse: separate;
+    border-spacing: 0 2rem;
+}
+
+td, th {
+  padding: .3rem .5rem;
+  width: 40%;
+}
+
+[class^="formulaire__item_"],
+[class*="formulaire__item_"]{
+    width: 100%;
+    max-width: 1000px;
+}
+
+.lien__retour {
+    margin-left: 2%;
+}
+
+.bouton__supprimer {
+    font-size: 1rem;
+    display: inline-flex;
+    padding: .3rem;
+    background-color: rgb(255 0 0 / 10%);
+    color: darkred;
+    border: 2px solid darkred;
+    border-radius: 1rem;
+    gap: .2rem;
+    justify-content: center;
+}
+
+.text__bouton-supprimer {
+    display: flex;
+    align-items: center;
+}
+
+.lien__editer {
+    padding: .3rem;
+}
+
+.conteneur__footer {
+    margin-top: 4vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+}
+
+.nav__list-footer {
+    list-style: none;
+}
+
+.formulaire__item {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 400px;
+    font-size: 1.2rem;
+}
+
+.conteneur__formulaire {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+
+.formulaire__date {
+    display: flex;
+    flex-direction: column;
+    padding: .5rem 0rem;
+    gap: .6rem;
+    border: none;
+    max-width: 400px;
+    /* align-items: center; */
+}
+
+.formulaire__completer {
+    border: none;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center; 
+    justify-content: space-around;
+}
+
+.conteneur__btn-operation {
+    display: flex;
+    justify-content: center;
+}
+
+.btn__operation {
+    font-size: 1rem;
+    display: inline-flex;
+    padding: .3rem;
+    background-color: rgb(0 255 0 / 10%);
+    color: darkgreen;
+    border: 2px solid darkgreen;
+    border-radius: 1rem;
+    gap: .2rem;
+    justify-content: center;
+    min-width: 200px;
+}
+
+.date__input {
+    font-size: 1.1rem;
+}
+
+.nom__item {
+    font-size: 1.2rem;
+    max-width: 400px;
+    field-sizing: content;
+}

@@ -30,11 +30,9 @@ $strRequete = $pdoConnexion->prepare("SELECT item, echeance, t_liste.id_couleur,
                                       LIMIT 3");
 $strRequete->execute();
 $arrItemsUrgent = $strRequete->fetchAll();
-var_dump($arrItemsUrgent);
 
 $arrCouleurs = array_column($arrCouleurs, 'hexadecimale', "id_couleur");
 $arrItems = array_column($arrItems, 'COUNT(item)', "id_liste");
-var_dump($arrItems);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -58,7 +56,7 @@ var_dump($arrItems);
                 <?php var_dump($arrListe["id_liste"]); ?>
                 <input type="hidden" value="<?php echo $arrListe["id_liste"] ?>">
                 <li >
-                    <a href="item/index.php?id=<?php echo $arrListe['id_liste'] ?>">
+                    <a href="item/index.php?id_liste=<?php echo $arrListe['id_liste'] ?>">
                         <?php echo $arrListe['nom_liste'] ?>
                     </a>
                 </li>

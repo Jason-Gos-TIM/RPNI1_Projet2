@@ -1,8 +1,6 @@
-
 <header>
     <div>
-        <div>
-            <img alt="">
+        <div class="conteneur__icones">
             <button>
                 <svg width="45px" height="45px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M15.7955 15.8111L21 21M18 10.5C18 14.6421 14.6421 18 10.5 18C6.35786 18 3 14.6421 3 10.5C3 6.35786 6.35786 3 10.5 3C14.6421 3 18 6.35786 18 10.5Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -26,10 +24,7 @@
         <nav class="nav__principal" aria-label="Menu principal">
             <ul class="nav__list" id="navlist">
                     <li class="nav__list-item">
-                        <a href="<?php echo $niveau ?>index.php" class="nav__link nav__link--active" aria-current="page">Accueil</a>
-                    </li>
-                    <li class="nav__list-item">
-                        <a href="<?php echo $niveau ?>liste/index.php" class="nav__link">Liste des espèces</a>
+                        <a href="<?php echo $niveau ?>liste/index.php" class="nav__link">Listes</a>
                     </li>
             </ul>
         </nav>
