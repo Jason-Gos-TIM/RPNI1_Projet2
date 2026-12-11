@@ -31,7 +31,7 @@ $strRequete = $pdoConnexion->prepare("SELECT item, echeance, t_liste.id_couleur,
 $strRequete->execute();
 $arrItemsUrgent = $strRequete->fetchAll();
 
-$arrCouleurs = array_column($arrCouleurs, 'hexadecimale', "id_couleur");
+$arrCouleurs = array_column($arrCouleurs,'hexadecimale', "id_couleur");
 $arrItems = array_column($arrItems, 'COUNT(item)', "id_liste");
 ?>
 <!DOCTYPE html>
@@ -55,7 +55,7 @@ $arrItems = array_column($arrItems, 'COUNT(item)', "id_liste");
             <ul id="<?php echo 'list' .  $intNbListes ?>" style="background-color:#<?php  echo $arrCouleurs[$arrListe['id_couleur']] ?>" >
                 <?php var_dump($arrListe["id_liste"]); ?>
                 <input type="hidden" value="<?php echo $arrListe["id_liste"] ?>">
-                <li >
+                <li style="color:<?php echo checkContraste($arrItemUrgent['rgb']) ?>;" >
                     <a href="item/index.php?id_liste=<?php echo $arrListe['id_liste'] ?>">
                         <?php echo $arrListe['nom_liste'] ?>
                     </a>

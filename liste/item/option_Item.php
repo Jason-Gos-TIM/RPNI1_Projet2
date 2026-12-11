@@ -154,6 +154,7 @@ if (($strCodeOperation == "modifier" || $strCodeOperation == "ajouter") && $strC
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php include($niveau . "inc/fragments/head_links.php") ?>
     <title>Editer l'item "<?php echo htmlspecialchars($arrInfoItem["item"]) ?>"</title>
+    <script defer src="<?php echo $niveau ?>assets/js/ajout_item.js"></script>
 </head>
 
 <body>
@@ -174,23 +175,20 @@ if (($strCodeOperation == "modifier" || $strCodeOperation == "ajouter") && $strC
         </div>
 
         <div class="conteneur__formulaire">
-            <form class="formulaire__item" id="formulaire__item" action="GET">
+            <form class="formulaire__item" id="formulaire__item">
                 <input type="hidden" name="btn__operation" value="<?php echo $strCodeOperation ?>">
                 <input type="hidden" name="id_liste" value="<?php echo $arrListe["id_liste"] ?>">
                     <?php if ($strCodeOperation != "creation" && $strCodeOperation != "ajouter") { ?>
                     <input type="hidden" name="id_item" value="<?php echo $arrInfoItem["id_item"] ?>">
                     <?php } ?>
                 <label for="nom__item">Nom de l'item: </label>
-                <input type="text" class="nom__item" min-width: 50px;" id="nom__item" name="nom__item"
+                <input type="text" class="nom__item" id="nom__item" name="nom__item"
                     value="<?php echo htmlspecialchars($arrInfoItem["item"]) ?>">
-                    <?php
-                    if ($blnDate) {
-                        ?>
                 <fieldset class="formulaire__date">
                     <legend>Date d'échéance: </legend>
-                    <label for="date__item"></label>
-                    <input type="datetime-local" class="date__input" id="date__item" name="date__item" value="<?php echo ($arrInfoItem["echeance"]) ?>">
-                    <button class="bouton__supprimer" id="supprimer__date" type="submit" name="btn__date" value="0" formmethod="GET">
+                    <label class="visually-hidden" for="date__item">Date d'échéance</label>
+                    <input type="datetime-local" class="date__input" id="date__item" name="date__item" value="<?php echo ($arrInfoItem["echeance"]) ?>" <?php if($arrInfoItem["echeance"] == null){echo "style='display:none;'" ; } else {echo "style='display:block;'" ;} ?>>
+                    <button class="bouton__supprimer btn__supprimer-date" id="supprimer__date" type="button" name="btn__date" value="0" <?php if($arrInfoItem["echeance"] == null){echo "style='display:none;'" ; } else {echo "style='display:flex;'" ;} ?>>
                         <span class="text__bouton-supprimer">
                             supprimer la date
                         </span>
@@ -198,11 +196,9 @@ if (($strCodeOperation == "modifier" || $strCodeOperation == "ajouter") && $strC
                             <path stroke="darkred" d="M4 6H20M16 6L15.7294 5.18807C15.4671 4.40125 15.3359 4.00784 15.0927 3.71698C14.8779 3.46013 14.6021 3.26132 14.2905 3.13878C13.9376 3 13.523 3 12.6936 3H11.3064C10.477 3 10.0624 3 9.70951 3.13878C9.39792 3.26132 9.12208 3.46013 8.90729 3.71698C8.66405 4.00784 8.53292 4.40125 8.27064 5.18807L8 6M18 6V16.2C18 17.8802 18 18.7202 17.673 19.362C17.3854 19.9265 16.9265 20.3854 16.362 20.673C15.7202 21 14.8802 21 13.2 21H10.8C9.11984 21 8.27976 21 7.63803 20.673C7.07354 20.3854 6.6146 19.9265 6.32698 19.362C6 18.7202 6 17.8802 6 16.2V6M14 10V17M10 10V17" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
-                    <?php } else if (!$blnDate && $strCodeOperation != "afficher") { ?>
-                        <button class="btn__operation" id="supprimer__date" type="submit" name="btn__date" value="1" formmethod="GET">
+                        <button class="btn__operation btn__ajouter-date" id="ajouter__date" type="button" name="btn__date" value="1" <?php if($arrInfoItem["echeance"] == null){echo "style='display:flex;'" ; } else {echo "style= 'display:none;'" ;} ?>>
                             ajouter la date
                         </button>
-                    <?php } ?>
                 </fieldset>
                 <fieldset class="formulaire__completer">
                     <legend> Compléter:</legend>
@@ -221,11 +217,11 @@ if (($strCodeOperation == "modifier" || $strCodeOperation == "ajouter") && $strC
                 </fieldset>
                 <div class="conteneur__btn-operation">
                     <?php if ($strCodeOperation != "afficher" && $strCodeOperation != "creation" && $strCodeOperation != "ajouter") { ?>
-                        <button class="btn__operation" type="submit" name="btn__operation" value="modifier">
+                        <button class="btn__operation" type="submit" name="btn__operation" value="modifier" formmethod="GET">
                             Modifier l'item
                         </button>
                     <?php } else if ($strCodeOperation == "creation" || $strCodeOperation == "ajouter") { ?>
-                        <button class="btn__operation" type="submit" name="btn__operation" value="ajouter">
+                        <button class="btn__operation" type="submit" name="btn__operation" value="ajouter" formmethod="GET">
                             Ajouter l'item
                         </button>
                     <?php } ?>
