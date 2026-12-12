@@ -1,0 +1,35 @@
+:root{        
+    --titre-principale: 3rem;
+    --titre-secondaire: 2.5rem;
+    --titre-tertiaire: 2.25rem;
+    --titre-quaternaire: 1.75rem;
+    --paragraphe: 1rem;
+    --navigation: 1.125rem;
+}
+
+@media  (width > 700px) {
+    :root{
+        --titre-principale: 3.5rem;
+        --titre-secondaire: 3rem;
+        --titre-tertiaire: 2.625rem;
+        --titre-quaternaire: 2.25rem;
+    }
+}
+
+@media  (width > 1200px) {
+    :root{
+        --titre-principale: 4rem;
+        --titre-secondaire: 3.25rem;
+        --titre-tertiaire: 3rem;
+        --titre-quaternaire: 2.5rem;
+        --paragraphe: 1.25rem;
+        --navigation: 1.5rem;
+    }   
+}
+
+h1{ font-size: var(--titre-principale);}
+h2{ font-size: var(--titre-secondaire);}
+h3{ font-size: var(--titre-tertiaire);}
+h4{ font-size: var(--titre-quaternaire);}
+p{ font-size: var(--paragraphe);}
+a{ font-size: var(--navigation);}

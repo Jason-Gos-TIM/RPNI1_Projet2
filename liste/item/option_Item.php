@@ -54,6 +54,8 @@ if ($strCodeOperation == "modifier" || $strCodeOperation == "ajouter") {
         } else {
             $strDateItem = NULL;
         }
+    } else {
+        $strDateItem = NULL;
     }
 
     
@@ -166,7 +168,7 @@ if (($strCodeOperation == "modifier" || $strCodeOperation == "ajouter") && $strC
             </p>
         </div>
         <div class="conteneur__lien-retour">
-            <a class="lien__retour" href="../index.php">← Retour vers listes</a>
+            <a class="lien__retour" href="../item/index.php?id_liste=<?php echo $intIdListe ?>">← Retour vers listes</a>
         </div>
         <div class="conteneur__titre-item">
             <?php if ($strCodeOperation != "creation" && $strCodeOperation != "ajouter" && $strCodeOperation != "afficher") { ?>
